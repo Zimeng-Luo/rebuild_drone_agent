@@ -177,6 +177,7 @@ python scripts/clean_results.py --manifest /tmp/rebuild-results-inventory.json
 
 ## 文档
 
+- `docs/结题报告.pdf`：结题报告定稿，本文档「实测结果」一节的数据来源。
 - `docs/答辩讲稿.md`：23 页 PPT 的逐页讲稿、时间分配、动作提示、20 问问答预案、现场演示与检查清单。
 - `docs/演示脚本.md`：90 秒现场演示流程与兜底、命令行复现、COLMAP 基线复现、证据文件与图表映射、测试命令。
 
