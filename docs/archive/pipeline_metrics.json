@@ -1,0 +1,106 @@
+{
+  "sample_id": "a8b1d229d36c4558bcf4c3293fd0b59b",
+  "input": {
+    "name": "主楼02.MP4",
+    "duration_seconds": 128.8287,
+    "original_frames": 3861,
+    "width": 3840,
+    "height": 2160
+  },
+  "total_seconds": 466.008,
+  "steps": [
+    {
+      "name": "data_preprocess",
+      "duration_seconds": 141.829
+    },
+    {
+      "name": "rebuild_model_load",
+      "duration_seconds": 10.64
+    },
+    {
+      "name": "rebuild_chunk_0",
+      "duration_seconds": 3.417
+    },
+    {
+      "name": "rebuild_chunk_1",
+      "duration_seconds": 3.313
+    },
+    {
+      "name": "rebuild_chunk_2",
+      "duration_seconds": 3.379
+    },
+    {
+      "name": "rebuild_chunk_3",
+      "duration_seconds": 3.308
+    },
+    {
+      "name": "rebuild_chunk_4",
+      "duration_seconds": 2.11
+    },
+    {
+      "name": "rebuild_chunks",
+      "duration_seconds": 26.173
+    },
+    {
+      "name": "align_compute_and_save",
+      "duration_seconds": 69.522
+    },
+    {
+      "name": "align_export_glb",
+      "duration_seconds": 113.709
+    },
+    {
+      "name": "align_export_ply",
+      "duration_seconds": 114.369
+    },
+    {
+      "name": "align_and_merge",
+      "duration_seconds": 297.602
+    }
+  ],
+  "performance_total": {
+    "cpu_percent": {
+      "mean": 834.29,
+      "peak": 14230.501
+    },
+    "memory_rss_mb": {
+      "mean": 4483.456,
+      "peak": 9678.094
+    },
+    "gpu_memory_allocated_mb": {
+      "mean": 462.356,
+      "peak": 8491.449
+    },
+    "gpu_memory_reserved_mb": {
+      "mean": 9940.95,
+      "peak": 14796.0
+    }
+  },
+  "space": {
+    "total_bytes": 1139592767,
+    "total_mb": 1086.8,
+    "by_suffix": {
+      ".glb": {
+        "bytes": 206756724,
+        "mb": 197.179
+      },
+      ".json": {
+        "bytes": 2089,
+        "mb": 0.002
+      },
+      ".log": {
+        "bytes": 23222,
+        "mb": 0.022
+      },
+      ".npz": {
+        "bytes": 738976740,
+        "mb": 704.743
+      },
+      ".ply": {
+        "bytes": 193833992,
+        "mb": 184.854
+      }
+    }
+  },
+  "exported_ply_points": 12922254
+}

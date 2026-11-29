@@ -1,0 +1,13 @@
+{
+  "chunk_count": 5,
+  "enable_loop_requested": true,
+  "fallback_reason": null,
+  "independent_loop_verified": false,
+  "loop_accepted_count": 3,
+  "loop_candidate_count": 3,
+  "mode": "loop_optimized",
+  "optimizer_applied": true,
+  "optimizer_attempted": true,
+  "optimizer_success": true,
+  "sequential_edge_count": 4
+}

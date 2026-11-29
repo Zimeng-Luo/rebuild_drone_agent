@@ -1,0 +1,17 @@
+{
+  "images_input": 81,
+  "max_image_size": 3200,
+  "overlap": 10,
+  "models": 1,
+  "registered_images": 79,
+  "points3d": 50920,
+  "mean_track_length": 6.154890023566379,
+  "mean_reproj_error": 0.761242256786619,
+  "seconds": {
+    "extract_features": 746.34,
+    "match_sequential": 61.24,
+    "incremental_mapping": 788.12,
+    "total": 1595.72
+  },
+  "ply_bytes": 763979
+}

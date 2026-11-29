@@ -6,6 +6,9 @@ The dense cloud is randomly subsampled for rendering only; the point counts in
 the panel subtitles are the real totals.
 """
 import os
+import argparse
+import json
+from pathlib import Path
 
 import numpy as np
 import matplotlib
@@ -13,11 +16,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
-COLMAP_PLY = "/home/zimeng/rebuild_drone_agent/data/result/baseline_colmap/run/points.ply"
-OURS_PLY = ("/home/zimeng/rebuild_drone_agent/data/result/workbench/"
-            "a8b1d229d36c4558bcf4c3293fd0b59b/20261114_213843_537471/aligned.ply")
-OUT = ("/home/zimeng/rebuild_drone_agent/data/result/report_figures/"
-       "fig8_pointcloud_compare.png")
 
 GREY = "#6b7a85"
 INK = "#1a2b33"
@@ -37,7 +35,10 @@ def read_ply(path):
         count = 0
         props = []
         while True:
-            line = handle.readline().decode("ascii", "ignore").strip()
+            raw = handle.readline()
+            if not raw:
+                raise ValueError("PLY header has no end_header")
+            line = raw.decode("ascii", "ignore").strip()
             if line.startswith("element vertex"):
                 count = int(line.split()[-1])
             elif line.startswith("property"):
@@ -91,38 +92,48 @@ def draw(ax, xyz, rgb, title, sub, size, subsample=None, elev=34, azim=-88):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", type=Path, required=True, help="COLMAP run directory")
+    parser.add_argument("--result", type=Path, required=True, help="pipeline result directory")
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    baseline = json.loads((args.baseline / "baseline_summary.json").read_text())
+    summary = json.loads((args.result / "task_summary.log").read_text())
+    baseline_seconds = baseline["seconds"]["total"]
+    pipeline_seconds = summary["time"]["total"]["duration_seconds"]
     print("loading", flush=True)
-    c_xyz, _ = read_ply(COLMAP_PLY)
-    o_xyz, o_rgb = read_ply(OURS_PLY)
+    c_xyz, _ = read_ply(args.baseline / "points.ply")
+    o_xyz, o_rgb = read_ply(args.result / "aligned.ply")
     print(len(c_xyz), len(o_xyz), flush=True)
 
     c_n, _ = upright(c_xyz)
     o_n, o_keep = upright(o_xyz)
-    o_rgb = o_rgb[o_keep]
+    o_rgb = o_rgb[o_keep] if o_rgb is not None else None
 
     fig = plt.figure(figsize=(6.10, 3.02), dpi=420)
 
     ax1 = fig.add_axes([0.012, 0.155, 0.462, 0.78], projection="3d")
     draw(ax1, c_n, None, "COLMAP 稀疏重建",
-         f"{len(c_xyz):,} 点 · 1595.7 s", size=1.5, subsample=50920)
+         f"{len(c_xyz):,} 点 · {baseline_seconds:.1f} s", size=1.5, subsample=50920)
     ax1.collections[0].set_color(GREY) if hasattr(ax1.collections[0], "set_color") else None
     for coll in ax1.collections:
         coll._uniform_color = (0.42, 0.48, 0.52, 1.0)
 
     ax2 = fig.add_axes([0.518, 0.155, 0.462, 0.78], projection="3d")
     draw(ax2, o_n, o_rgb, "本文流程稠密重建",
-         f"{len(o_xyz):,} 点 · 466.0 s", size=0.10, subsample=620000)
+         f"{len(o_xyz):,} 点 · {pipeline_seconds:.1f} s", size=0.10, subsample=620000)
 
     fig.text(0.5, 0.072,
-             "同一段 128.8 s 4K 视频、同一批 81 帧、同一台工作站；两幅各自归一化后按同一视角渲染",
+             "两幅点云各自按包围盒归一化后，以同一视角渲染",
              ha="center", fontsize=7.4, color=GREY)
     fig.text(0.5, 0.022,
              "稠密点云渲染时下采样至 62 万点，副标题中的点数为真实总数",
              ha="center", fontsize=7.4, color=GREY, style="italic")
 
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    fig.savefig(OUT, dpi=420, facecolor="white")
-    print("saved", OUT, os.path.getsize(OUT), flush=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(args.out, dpi=420, facecolor="white")
+    plt.close(fig)
+    print("saved", args.out, args.out.stat().st_size, flush=True)
 
 
 if __name__ == "__main__":

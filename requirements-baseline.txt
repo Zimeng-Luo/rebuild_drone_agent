@@ -1,0 +1,3 @@
+# Optional COLMAP baseline; install runtime requirements first.
+# Verified CPU wheel: sparse SfM only. GPU builds need a separate COLMAP setup.
+pycolmap==4.2.1

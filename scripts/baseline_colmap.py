@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import shutil
 import time
 from pathlib import Path
 
@@ -28,7 +27,11 @@ def main() -> None:
 
     work = Path(args.work)
     if work.exists():
-        shutil.rmtree(work)
+        ap.error(f"output directory already exists: {work}; choose a new --work directory")
+    if not Path(args.images).is_dir() or not list(Path(args.images).glob("*.jpg")):
+        ap.error("--images must contain JPEG frames")
+    if args.overlap < 1 or args.max_image_size < 1:
+        ap.error("--overlap and --max-image-size must be positive")
     (work / "sparse").mkdir(parents=True)
     db = work / "database.db"
 

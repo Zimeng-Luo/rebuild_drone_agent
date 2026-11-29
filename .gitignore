@@ -38,3 +38,7 @@ node_modules/
 Mill_19/building-pixsfm.tgz
 building-pixsfm/
 test.zip
+
+# Release output and transient transfer bundles
+/dist/
+/.push-tmp/
